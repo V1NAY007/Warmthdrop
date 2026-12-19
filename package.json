@@ -11,7 +11,7 @@
     "local:up": "docker compose up -d",
     "local:down": "docker compose down",
     "local:init": "tsx scripts/init-localstack.ts",
-    "local:seed": "tsx scripts/seed.ts",
+    "local:seed": "AWS_ENDPOINT_URL=http://localhost:4566 AWS_REGION=us-east-1 PHOTOS_BUCKET=warmthdrop-photos-local ITEMS_TABLE=WarmthDropItems tsx scripts/seed.ts",
     "local:bootstrap": "npm run local:up && npm run local:init && npm run local:seed",
     "dev:backend": "npm --workspace backend run dev",
     "dev:frontend": "npm --workspace frontend run dev",
