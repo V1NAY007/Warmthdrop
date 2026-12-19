@@ -21,6 +21,8 @@ export const s3Client = new S3Client({
   region,
   ...localConfig,
   ...(endpoint ? { forcePathStyle: true } : {}),
+  requestChecksumCalculation: 'WHEN_REQUIRED',
+  responseChecksumValidation: 'WHEN_REQUIRED',
 });
 
 const dynamoClient = new DynamoDBClient({
