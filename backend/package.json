@@ -1,0 +1,28 @@
+{
+  "name": "@warmthdrop/backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/localServer.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && esbuild src/handlers/*.ts --bundle --platform=node --target=es2022 --format=esm --outdir=dist/handlers --sourcemap --minify --external:@aws-sdk/*"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.716.0",
+    "@aws-sdk/client-s3": "^3.716.0",
+    "@aws-sdk/lib-dynamodb": "^3.716.0",
+    "@aws-sdk/s3-request-presigner": "^3.716.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.146",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "cors": "^2.8.5",
+    "esbuild": "^0.24.2",
+    "express": "^4.21.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.2"
+  }
+}
