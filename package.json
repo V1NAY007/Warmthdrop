@@ -1,0 +1,29 @@
+{
+  "name": "warmthdrop",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "local:up": "docker compose up -d",
+    "local:down": "docker compose down",
+    "local:init": "tsx scripts/init-localstack.ts",
+    "local:seed": "tsx scripts/seed.ts",
+    "local:bootstrap": "npm run local:up && npm run local:init && npm run local:seed",
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "dev": "concurrently -k -n api,web -c cyan,amber \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "typecheck": "npm --workspace backend run typecheck && npm --workspace frontend run typecheck",
+    "build": "npm --workspace backend run build && npm --workspace frontend run build",
+    "build:backend": "npm --workspace backend run build",
+    "build:frontend": "npm --workspace frontend run build",
+    "seed": "tsx scripts/seed.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3"
+  }
+}
