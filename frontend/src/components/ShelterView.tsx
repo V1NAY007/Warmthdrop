@@ -1,11 +1,9 @@
 import {
   AlertTriangle,
   CheckCircle2,
-  Filter,
-  HandHeart,
   PackageCheck,
   RotateCcw,
-  Snowflake,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
@@ -73,7 +71,10 @@ export function ShelterView({
     return Array.from(unique);
   }, [items]);
 
-  async function runAction(item: DonationItemWithUrl, fn: (target: DonationItemWithUrl) => Promise<void>) {
+  async function runAction(
+    item: DonationItemWithUrl,
+    fn: (target: DonationItemWithUrl) => Promise<void>,
+  ) {
     setBusyId(item.itemId);
     try {
       await fn(item);
@@ -84,65 +85,63 @@ export function ShelterView({
 
   return (
     <div className="space-y-6">
-      <div className="frost-panel flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/35 bg-sky-500/15 text-sky-300">
-            <Snowflake className="h-5 w-5" />
+      <div className="frost-glass-panel flex flex-col gap-5 rounded-2xl p-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-[#FAF8F4]">
+              Shelter Dispatch
+            </h1>
+            <span className="rounded-full border border-[#DCEBF2]/30 bg-[#1F4E43]/85 px-3 py-1 font-mono text-[11px] font-medium text-[#FAF8F4]">
+              {availableItems.length} ready for pickup
+            </span>
           </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-bold tracking-tight text-white">Shelter Dispatch</h1>
-              <span className="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-200">
-                {availableItems.length} ready to claim
-              </span>
-            </div>
-            <p className="mt-1 text-xs text-slate-400">
-              Claims execute an atomic DynamoDB conditional update to prevent double-booking.
-            </p>
-          </div>
+          <p className="max-w-xl text-sm leading-relaxed text-[#DCEBF2]/85">
+            Real-time community coat &amp; blanket inventory ready for local pickup.
+          </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <label className="text-xs font-medium text-slate-400" htmlFor="shelter-name">
-            Acting as
+        <div className="flex flex-wrap items-center gap-2.5">
+          <label className="text-xs font-medium text-[#DCEBF2]/80" htmlFor="shelter-name">
+            Reserving for
           </label>
           <input
             id="shelter-name"
             type="text"
             value={shelterName}
             onChange={(e) => onShelterNameChange(e.target.value)}
-            className="w-56 rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-xs font-semibold text-white focus:border-sky-400 focus:outline-none"
+            className="w-60 rounded-xl border border-white/25 bg-[#FAF8F4] px-3.5 py-2 text-xs font-semibold text-[#182226] shadow-sm focus:border-[#C85A32] focus:outline-none"
           />
         </div>
       </div>
 
       {conflictMessage && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-3 text-xs text-amber-100">
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300" />
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#C85A32]/50 bg-[#FAF8F4] px-4 py-3 text-xs text-[#182226] shadow-md">
+          <div className="flex items-center gap-2.5">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#C85A32]" />
             <span>
-              <strong className="font-semibold">409 Conflict:</strong> {conflictMessage}
+              <strong className="font-semibold text-[#8D3718]">Already reserved:</strong>{' '}
+              {conflictMessage}
             </span>
           </div>
           <button
             type="button"
             onClick={onDismissConflict}
-            className="rounded-lg border border-amber-400/40 px-2.5 py-1 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/20"
+            className="rounded-lg border border-[#E5E0D5] px-2.5 py-1 text-[11px] font-semibold text-[#5A6870] transition hover:border-[#182226] hover:text-[#182226]"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/90 p-1">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="inline-flex w-fit items-center gap-1 rounded-xl border border-white/15 bg-[#0B161D]/55 p-1 backdrop-blur-md">
           <button
             type="button"
             onClick={() => setTab('AVAILABLE')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+            className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
               tab === 'AVAILABLE'
-                ? 'bg-sky-400 text-slate-950'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#FAF8F4] text-[#182226] shadow-sm'
+                : 'text-[#DCEBF2]/80 hover:text-[#FAF8F4]'
             }`}
           >
             Available Gear ({availableItems.length})
@@ -150,10 +149,10 @@ export function ShelterView({
           <button
             type="button"
             onClick={() => setTab('CLAIMED_PICKUPS')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+            className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
               tab === 'CLAIMED_PICKUPS'
-                ? 'bg-amber-500 text-slate-950'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-[#C85A32] text-[#FAF8F4] shadow-sm'
+                : 'text-[#DCEBF2]/80 hover:text-[#FAF8F4]'
             }`}
           >
             Claimed Pickups ({claimedOrPickedItems.length})
@@ -162,21 +161,21 @@ export function ShelterView({
 
         {tab === 'AVAILABLE' && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1 text-slate-400">
-              <Filter className="h-3.5 w-3.5" />
-              Filters
+            <span className="inline-flex items-center gap-1.5 pr-1 font-medium text-[#DCEBF2]/80">
+              <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.8} />
+              Filter
             </span>
 
             <select
               aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as ItemCategory | 'ALL')}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 focus:border-sky-400 focus:outline-none"
+              className="alpine-select rounded-xl px-3 py-2 text-xs font-medium shadow-sm"
             >
               <option value="ALL">All categories</option>
               {ITEM_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
-                  {cat}
+                  {cat.charAt(0) + cat.slice(1).toLowerCase()}
                 </option>
               ))}
             </select>
@@ -185,9 +184,9 @@ export function ShelterView({
               aria-label="Filter by pickup zone"
               value={zoneFilter}
               onChange={(e) => setZoneFilter(e.target.value)}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 focus:border-sky-400 focus:outline-none"
+              className="alpine-select rounded-xl px-3 py-2 text-xs font-medium shadow-sm"
             >
-              <option value="ALL">All zones</option>
+              <option value="ALL">All pickup zones</option>
               {zones.map((zone) => (
                 <option key={zone} value={zone}>
                   {zone}
@@ -199,7 +198,7 @@ export function ShelterView({
               aria-label="Filter by minimum warmth"
               value={warmthMin}
               onChange={(e) => setWarmthMin(Number(e.target.value))}
-              className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-200 focus:border-sky-400 focus:outline-none"
+              className="alpine-select rounded-xl px-3 py-2 text-xs font-medium shadow-sm"
             >
               <option value={1}>Any warmth (1+)</option>
               <option value={3}>Mid-winter (3+)</option>
@@ -212,15 +211,16 @@ export function ShelterView({
 
       {tab === 'AVAILABLE' ? (
         filteredAvailable.length === 0 ? (
-          <div className="frost-panel rounded-2xl p-12 text-center">
-            <Snowflake className="mx-auto h-8 w-8 text-sky-400/60" />
-            <p className="mt-3 text-sm font-semibold text-white">No matching available items</p>
-            <p className="mt-1 text-xs text-slate-400">
-              Try widening your filters or switching to Donor mode to upload fresh winter gear.
+          <div className="wool-panel rounded-2xl p-12 text-center">
+            <p className="font-display text-xl font-semibold text-[#182226]">
+              No matching winter gear right now
+            </p>
+            <p className="mt-1.5 text-sm text-[#5A6870]">
+              Try widening your filters or switch to Donor view to post fresh coats and blankets.
             </p>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredAvailable.map((item) => (
               <ItemCard
                 key={item.itemId}
@@ -231,10 +231,9 @@ export function ShelterView({
                     type="button"
                     disabled={busyId === item.itemId}
                     onClick={() => runAction(item, onClaim)}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-amber-400 disabled:opacity-60"
+                    className="w-full rounded-xl bg-[#C85A32] px-4 py-2.5 text-xs font-semibold tracking-wide text-[#FAF8F4] shadow-sm transition hover:bg-[#B04A25] disabled:opacity-60"
                   >
-                    <HandHeart className="h-4 w-4" />
-                    {busyId === item.itemId ? 'Claiming...' : 'Claim Item'}
+                    {busyId === item.itemId ? 'Reserving...' : 'Claim for Shelter'}
                   </button>
                 }
               />
@@ -242,15 +241,17 @@ export function ShelterView({
           </div>
         )
       ) : claimedOrPickedItems.length === 0 ? (
-        <div className="frost-panel rounded-2xl p-12 text-center">
-          <PackageCheck className="mx-auto h-8 w-8 text-slate-500" />
-          <p className="mt-3 text-sm font-semibold text-white">No claimed pickups yet</p>
-          <p className="mt-1 text-xs text-slate-400">
-            Claim any available item to coordinate pickup with the donor.
+        <div className="wool-panel rounded-2xl p-12 text-center">
+          <PackageCheck className="mx-auto h-7 w-7 text-[#5A6870]" strokeWidth={1.7} />
+          <p className="font-display mt-3 text-xl font-semibold text-[#182226]">
+            No claimed pickups yet
+          </p>
+          <p className="mt-1.5 text-sm text-[#5A6870]">
+            Reserve any available coat or blanket to coordinate pickup with the donor.
           </p>
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {claimedOrPickedItems.map((item) => (
             <ItemCard
               key={item.itemId}
@@ -263,19 +264,19 @@ export function ShelterView({
                       type="button"
                       disabled={busyId === item.itemId}
                       onClick={() => runAction(item, onMarkPickedUp)}
-                      className="flex items-center justify-center gap-1.5 rounded-xl bg-sky-400 px-3 py-2 text-xs font-bold text-slate-950 transition hover:bg-sky-300 disabled:opacity-60"
+                      className="flex items-center justify-center gap-1.5 rounded-xl bg-[#1F4E43] px-3 py-2.5 text-xs font-semibold text-[#FAF8F4] transition hover:bg-[#173D34] disabled:opacity-60"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                       Mark Picked Up
                     </button>
                     <button
                       type="button"
                       disabled={busyId === item.itemId}
                       onClick={() => runAction(item, onReleaseClaim)}
-                      className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-600 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-200 disabled:opacity-60"
+                      className="flex items-center justify-center gap-1.5 rounded-xl border border-[#D6CFC1] bg-white px-3 py-2.5 text-xs font-semibold text-[#182226] transition hover:border-[#C85A32] hover:text-[#C85A32] disabled:opacity-60"
                     >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      Release Claim
+                      <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.9} />
+                      Release
                     </button>
                   </div>
                 ) : (
@@ -283,9 +284,9 @@ export function ShelterView({
                     type="button"
                     disabled={busyId === item.itemId}
                     onClick={() => runAction(item, onReleaseClaim)}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-sky-400/50 hover:text-white disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#D6CFC1] bg-white px-3 py-2.5 text-xs font-semibold text-[#5A6870] transition hover:border-[#182226] hover:text-[#182226] disabled:opacity-60"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" />
+                    <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.9} />
                     Reopen Listing
                   </button>
                 )

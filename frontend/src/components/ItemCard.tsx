@@ -1,12 +1,4 @@
-import {
-  CheckCircle2,
-  Clock,
-  MapPin,
-  PackageCheck,
-  ShieldCheck,
-  Sparkles,
-  User,
-} from 'lucide-react';
+import { Check, Clock, MapPin, Tag, User } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { DonationItemWithUrl, DonationStatus } from '../../../shared/types.js';
 import { WarmthBadge } from './WarmthBadge.js';
@@ -20,15 +12,15 @@ interface ItemCardProps {
 const STATUS_STYLE: Record<DonationStatus, { label: string; className: string }> = {
   AVAILABLE: {
     label: 'Available',
-    className: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200',
+    className: 'bg-[#1F4E43] text-[#FAF8F4]',
   },
   CLAIMED: {
     label: 'Claimed',
-    className: 'border-amber-400/45 bg-amber-500/15 text-amber-200',
+    className: 'bg-[#C85A32] text-[#FAF8F4]',
   },
   PICKED_UP: {
     label: 'Picked Up',
-    className: 'border-sky-400/35 bg-sky-500/15 text-sky-200',
+    className: 'bg-[#182226] text-[#DCEBF2]',
   },
 };
 
@@ -54,8 +46,8 @@ export function ItemCard({ item, actions, onInspect }: ItemCardProps) {
   const badge = STATUS_STYLE[item.status];
 
   return (
-    <article className="frost-card flex h-full flex-col overflow-hidden rounded-2xl">
-      <div className="relative aspect-[3/2] w-full overflow-hidden bg-slate-900">
+    <article className="wool-card flex h-full flex-col overflow-hidden rounded-2xl">
+      <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#ECE7DD]">
         {item.imageUrl ? (
           <img
             src={item.imageUrl}
@@ -64,84 +56,80 @@ export function ItemCard({ item, actions, onInspect }: ItemCardProps) {
             className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-sm text-slate-500">
+          <div className="flex h-full w-full items-center justify-center text-sm text-[#5A6870]">
             Photo unavailable
           </div>
         )}
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 bg-gradient-to-b from-slate-950/75 via-slate-950/25 to-transparent p-3">
-          <span
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-sm ${badge.className}`}
-          >
-            {item.status === 'PICKED_UP' && <PackageCheck className="h-3 w-3" />}
-            {item.status === 'CLAIMED' && <CheckCircle2 className="h-3 w-3" />}
-            {badge.label}
-          </span>
+        <span
+          className={`pointer-events-none absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide shadow-sm ${badge.className}`}
+        >
+          {badge.label}
+        </span>
 
+        {onInspect && (
           <button
             type="button"
-            onClick={() => onInspect?.(item)}
-            className={`pointer-events-auto inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold backdrop-blur-sm transition ${
+            onClick={() => onInspect(item)}
+            aria-label={item.s3Verified ? 'S3 Verified — open AWS Inspector' : 'Pending S3 verification — open AWS Inspector'}
+            title={item.s3Verified ? 'S3 Verified — view object details' : 'Pending S3 verification'}
+            className={`absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full border backdrop-blur-md transition ${
               item.s3Verified
-                ? 'border-sky-400/40 bg-slate-950/70 text-sky-200 hover:border-sky-300'
-                : 'border-amber-400/40 bg-slate-950/70 text-amber-200'
+                ? 'border-white/40 bg-[#0E1D27]/60 text-[#FAF8F4] hover:bg-[#1F4E43]'
+                : 'border-white/30 bg-[#0E1D27]/50 text-[#DCEBF2]/70 hover:bg-[#C85A32]'
             }`}
-            title="View S3 & DynamoDB details in AWS Inspector"
           >
-            <ShieldCheck className="h-3 w-3" />
-            {item.s3Verified ? 'S3 Verified' : 'Pending S3'}
+            <Check className="h-3.5 w-3.5" strokeWidth={2.4} />
           </button>
-        </div>
-
-        <div className="pointer-events-none absolute bottom-2.5 left-3 flex flex-wrap gap-1.5">
-          <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-slate-200 uppercase backdrop-blur-sm">
-            {item.category}
-          </span>
-          <span className="rounded-md border border-slate-700/80 bg-slate-950/80 px-2 py-0.5 text-[10px] font-semibold text-slate-300 backdrop-blur-sm">
-            Size {item.size.replace('_', ' ')}
-          </span>
-        </div>
+        )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-semibold leading-snug text-white">{item.title}</h3>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-medium tracking-[0.12em] text-[#5A6870] uppercase">
+          <span>
+            {item.category} · SIZE {item.size.replace('_', ' ')}
+          </span>
+          <span className="inline-flex items-center gap-1 normal-case tracking-normal text-[11px]">
+            <Tag className="h-3 w-3 text-[#1F4E43]" strokeWidth={1.8} />
+            {formatCondition(item.condition)}
+          </span>
+        </div>
+
+        <h3 className="font-display mt-2 text-lg leading-snug font-semibold text-[#182226]">
+          {item.title}
+        </h3>
+
+        <div className="mt-2.5">
           <WarmthBadge rating={item.warmthRating} compact />
         </div>
 
-        {item.notes && <p className="line-clamp-2 text-xs leading-relaxed text-slate-300">{item.notes}</p>}
+        <p className="mt-3 line-clamp-2 min-h-[2.4rem] text-[13px] leading-relaxed text-[#5A6870]">
+          {item.notes || 'Ready for local shelter pickup.'}
+        </p>
 
-        <div className="mt-auto space-y-1.5 pt-1 text-xs text-slate-400">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-sky-300" />
-              {item.pickupZone}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Sparkles className="h-3 w-3 text-amber-300" />
-              {formatCondition(item.condition)}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5">
-              <User className="h-3.5 w-3.5 text-slate-500" />
-              {item.donorName}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3 w-3 text-slate-500" />
-              {formatRelativeTime(item.createdAt)}
-            </span>
-          </div>
-
-          {item.claimedByShelter && (
-            <div className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-100">
-              Shelter: <span className="font-semibold">{item.claimedByShelter}</span>
-            </div>
-          )}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E0D5] pt-3 text-xs text-[#5A6870]">
+          <span className="inline-flex items-center gap-1.5 font-medium text-[#182226]">
+            <MapPin className="h-3.5 w-3.5 text-[#C85A32]" strokeWidth={1.9} />
+            {item.pickupZone}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Clock className="h-3 w-3" strokeWidth={1.8} />
+            {formatRelativeTime(item.createdAt)}
+          </span>
         </div>
 
-        {actions && <div className="pt-2">{actions}</div>}
+        <div className="mt-1.5 flex items-center gap-1.5 text-xs text-[#5A6870]">
+          <User className="h-3.5 w-3.5" strokeWidth={1.8} />
+          <span>Shared by {item.donorName}</span>
+        </div>
+
+        {item.claimedByShelter && (
+          <div className="mt-3 rounded-xl border border-[#1F4E43]/20 bg-[#E6F0ED] px-3 py-2 text-xs text-[#1F4E43]">
+            Reserved for <span className="font-semibold">{item.claimedByShelter}</span>
+          </div>
+        )}
+
+        {actions && <div className="mt-auto pt-4">{actions}</div>}
       </div>
     </article>
   );
