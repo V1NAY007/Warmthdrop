@@ -64,7 +64,7 @@ In local development, `backend/src/localServer.ts` wraps the exact same Lambda h
 | `npm run local:up` | Start LocalStack via `docker compose up -d` |
 | `npm run local:down` | Stop LocalStack via `docker compose down` |
 | `npm run local:init` | Create `warmthdrop-photos-local` bucket (private + CORS) and `WarmthDropItems` table + GSI |
-| `npm run local:seed` | Generate 8 SVG winter gear photos, upload to S3, and upsert matching DynamoDB items |
+| `npm run local:seed` | Upload 8 real winter gear photos to S3 and upsert matching DynamoDB items |
 | `npm run local:bootstrap` | Run `local:up`, `local:init`, and `local:seed` in sequence |
 | `npm run dev:backend` | Run the local Express API wrapper on `http://localhost:4000` |
 | `npm run dev:frontend` | Run the Vite dev server on `http://localhost:5173` |
